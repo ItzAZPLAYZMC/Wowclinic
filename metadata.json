@@ -1,0 +1,7 @@
+{
+  "name": "WOWClinicFinder",
+  "description": "Find, book, and manage your healthcare appointments with ease in Kuantan",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

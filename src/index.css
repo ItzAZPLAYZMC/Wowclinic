@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,1000&display=swap');
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-dm: "DM Sans", sans-serif;
+  
+  --color-primary: #667eea;
+  --color-primary-purple: #764ba2;
+  --color-secondary: #764ba2;
+  
+  --color-surface: #ffffff;
+  --color-on-surface: #1a1c1e;
+  --color-on-surface-variant: #44474e;
+  --color-outline: #74777f;
+  --color-outline-variant: #c4c6d0;
+  
+  --color-primary-container: #d9e2ff;
+  --color-on-primary-container: #001945;
+  --color-secondary-container: #dce2f9;
+  --color-on-secondary-container: #151b2c;
+  
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f7f9ff;
+  --color-surface-container: #f1f4f9;
+  --color-surface-container-high: #ebeef4;
+  --color-surface-container-highest: #e5e8ee;
+
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-surface text-on-surface selection:bg-primary/20;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* User's gradient background for specific sections */
+  .user-gradient {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-2xl border border-white/20 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)];
+  }
+  
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .kinetic-hover {
+    @apply transition-all duration-500 hover:scale-[1.02] hover:-translate-y-1;
+  }
+
+  .bubbly-particle-trail {
+    @apply fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0;
+  }
+}
